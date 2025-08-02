@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFlow - Premium Digital Services Portfolio</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .parallax-bg {
+            background: url('https://readdy.ai/api/search-image?query=futuristic%20digital%20technology%20background%20with%20floating%20geometric%20shapes%2C%20holographic%20elements%2C%20dark%20blue%20purple%20gradient%2C%20minimal%20tech%20aesthetic%2C%203D%20rendered%20particles%2C%20cyberpunk%20style%20lighting%20effects%2C%20abstract%20data%20visualization&width=1920&height=1080&seq=hero1&orientation=landscape') center/cover;
+            background-attachment: fixed;
+        }
+        
+        .service-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .rotate-animation {
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="fixed top-0 w-full z-50 glass-effect">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="font-['Pacifico'] text-2xl gradient-text">TechFlow</div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="flex items-center space-x-8">
+                        <a href="#home" class="text-white hover:text-primary transition-colors duration-300">Home</a>
+                        <a href="#services" class="text-white hover:text-primary transition-colors duration-300">Services</a>
+                        <a href="#projects" class="text-white hover:text-primary transition-colors duration-300">Projects</a>
+                        <a href="#about" class="text-white hover:text-primary transition-colors duration-300">About</a>
+                        <a href="#contact" class="text-white hover:text-primary transition-colors duration-300">Contact</a>
+                        <button class="bg-gradient-to-r from-primary to-secondary px-6 py-2 !rounded-button text-white font-medium hover:opacity-90 transition-opacity whitespace-nowrap">Get Started</button>
+                    </div>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="w-8 h-8 flex items-center justify-center text-white">
+                        <i class="ri-menu-line ri-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="md:hidden hidden glass-effect border-t border-white/20">
+            <div class="px-4 py-4 space-y-4">
+                <a href="#home" class="block text-white hover:text-primary transition-colors">Home</a>
+                <a href="#services" class="block text-white hover:text-primary transition-colors">Services</a>
+                <a href="#projects" class="block text-white hover:text-primary transition-colors">Projects</a>
+                <a href="#about" class="block text-white hover:text-primary transition-colors">About</a>
+                <a href="#contact" class="block text-white hover:text-primary transition-colors">Contact</a>
+                <button class="w-full bg-gradient-to-r from-primary to-secondary px-6 py-2 !rounded-button text-white font-medium whitespace-nowrap">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen parallax-bg relative flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/50"></div>
+        
+        <div class="absolute top-20 left-20 w-20 h-20 bg-primary/20 rounded-full floating-animation"></div>
+        <div class="absolute top-40 right-32 w-16 h-16 bg-secondary/20 rounded-lg rotate-animation"></div>
+        <div class="absolute bottom-32 left-1/4 w-12 h-12 bg-pink-500/20 rounded-full pulse-animation"></div>
+        
+        <div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                <span class="gradient-text">Premium Digital</span><br>
+                <span class="text-white">Solutions</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Transform your business with cutting-edge web development, AI integration, and digital marketing strategies that drive real results.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button class="bg-gradient-to-r from-primary to-secondary px-8 py-4 !rounded-button text-white font-semibold text-lg glow-effect hover:opacity-90 transition-opacity whitespace-nowrap">
+                    Start Your Project
+                </button>
+                <button class="glass-effect px-8 py-4 !rounded-button text-white font-semibold text-lg hover:bg-white/20 transition-colors whitespace-nowrap">
+                    View Portfolio
+                </button>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-6 h-6 flex items-center justify-center">
+                <i class="ri-arrow-down-line ri-lg text-white"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    <span class="gradient-text">Premium Services</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Comprehensive digital solutions designed to elevate your business and drive exceptional results.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card p-8 !rounded-2xl card-hover">
+                    <div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-primary to-secondary !rounded-xl mb-6">
+                        <i class="ri-code-line ri-2x text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Web Development</h3>
+                    <p class="text-gray-300 mb-6">
+                        Full-stack development with React.js, Next.js, and modern technologies. Blazing fast, responsive, and SEO-optimized websites.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> React.js & Next.js</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Tailwind CSS</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> MongoDB Integration</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Mobile Responsive</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card p-8 !rounded-2xl card-hover">
+                    <div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-green-500 to-emerald-500 !rounded-xl mb-6">
+                        <i class="ri-search-line ri-2x text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">SEO & Content Writing</h3>
+                    <p class="text-gray-300 mb-6">
+                        Strategic SEO optimization and high-converting content that ranks on Google and drives organic traffic.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Technical SEO Audit</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Content Strategy</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Keyword Research</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Link Building</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card p-8 !rounded-2xl card-hover">
+                    <div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-orange-500 to-red-500 !rounded-xl mb-6">
+                        <i class="ri-advertisement-line ri-2x text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Digital Marketing & Ads</h3>
+                    <p class="text-gray-300 mb-6">
+                        Performance-driven campaigns across Google Ads, Facebook, and LinkedIn that maximize ROI and conversions.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Google Ads Management</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Social Media Ads</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Conversion Optimization</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Analytics & Reporting</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card p-8 !rounded-2xl card-hover">
+                    <div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-blue-500 to-cyan-500 !rounded-xl mb-6">
+                        <i class="ri-mail-line ri-2x text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Cold Email & Lead Gen</h3>
+                    <p class="text-gray-300 mb-6">
+                        Automated email sequences and lead generation systems that convert prospects into paying customers.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Email Automation</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Lead Qualification</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> CRM Integration</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Performance Tracking</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card p-8 !rounded-2xl card-hover">
+                    <div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-purple-500 to-pink-500 !rounded-xl mb-6">
+                        <i class="ri-robot-line ri-2x text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">AI Prompt Engineering</h3>
+                    <p class="text-gray-300 mb-6">
+                        Custom AI chatbots and automation solutions that enhance customer experience and streamline operations.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Custom Chatbots</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> AI Integration</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Process Automation</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> GPT-4 Solutions</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card p-8 !rounded-2xl card-hover">
+                    <div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-indigo-500 to-purple-500 !rounded-xl mb-6">
+                        <i class="ri-share-line ri-2x text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Social Media Management</h3>
+                    <p class="text-gray-300 mb-6">
+                        Engaging content creation and strategic social media management that builds brand awareness and drives engagement.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Content Creation</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Community Management</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Brand Strategy</li>
+                        <li class="flex items-center"><i class="ri-check-line ri-sm text-green-400 mr-2"></i> Analytics Reporting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20 bg-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    <span class="gradient-text">Featured Projects</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Real results for real businesses. See how we've helped clients achieve their digital goals.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card !rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=modern%20e-commerce%20website%20interface%20showing%20clean%20product%20listings%2C%20shopping%20cart%20functionality%2C%20professional%20business%20dashboard%20with%20sales%20analytics%2C%20minimalist%20design%20with%20blue%20purple%20color%20scheme&width=400&height=300&seq=project1&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">E-commerce Platform</h3>
+                            <span class="text-sm text-green-400 font-medium">+340% Revenue</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Full-stack e-commerce solution with advanced analytics and AI-powered recommendations.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-primary/20 text-primary text-xs !rounded-md">React</span>
+                                <span class="px-2 py-1 bg-secondary/20 text-secondary text-xs !rounded-md">Next.js</span>
+                                <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs !rounded-md">MongoDB</span>
+                            </div>
+                            <button class="text-primary hover:text-secondary transition-colors">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-external-link-line ri-lg"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card !rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=AI%20chatbot%20interface%20with%20modern%20chat%20bubbles%2C%20automated%20customer%20service%20dashboard%2C%20machine%20learning%20analytics%2C%20futuristic%20purple%20blue%20gradient%20design%2C%20professional%20business%20application&width=400&height=300&seq=project2&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">AI Customer Support</h3>
+                            <span class="text-sm text-green-400 font-medium">-60% Support Costs</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Intelligent chatbot system that handles 80% of customer inquiries automatically.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-purple-500/20 text-purple-400 text-xs !rounded-md">OpenAI</span>
+                                <span class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs !rounded-md">Python</span>
+                                <span class="px-2 py-1 bg-orange-500/20 text-orange-400 text-xs !rounded-md">FastAPI</span>
+                            </div>
+                            <button class="text-primary hover:text-secondary transition-colors">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-external-link-line ri-lg"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card !rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=digital%20marketing%20dashboard%20with%20campaign%20analytics%2C%20social%20media%20metrics%2C%20ROI%20charts%2C%20conversion%20tracking%20interface%2C%20modern%20business%20intelligence%20design%20with%20gradient%20colors&width=400&height=300&seq=project3&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">Marketing Automation</h3>
+                            <span class="text-sm text-green-400 font-medium">+250% Leads</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Complete marketing funnel with email automation and lead scoring system.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-red-500/20 text-red-400 text-xs !rounded-md">Mailchimp</span>
+                                <span class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs !rounded-md">Zapier</span>
+                                <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs !rounded-md">HubSpot</span>
+                            </div>
+                            <button class="text-primary hover:text-secondary transition-colors">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-external-link-line ri-lg"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card !rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=SaaS%20application%20dashboard%20with%20user%20management%2C%20subscription%20billing%2C%20analytics%20charts%2C%20modern%20software%20interface%20design%2C%20clean%20professional%20layout%20with%20dark%20theme&width=400&height=300&seq=project4&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">SaaS Platform</h3>
+                            <span class="text-sm text-green-400 font-medium">$2M+ ARR</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Multi-tenant SaaS application with subscription management and analytics.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-primary/20 text-primary text-xs !rounded-md">Vue.js</span>
+                                <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 text-xs !rounded-md">Node.js</span>
+                                <span class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs !rounded-md">PostgreSQL</span>
+                            </div>
+                            <button class="text-primary hover:text-secondary transition-colors">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-external-link-line ri-lg"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card !rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=mobile%20app%20interface%20showing%20responsive%20design%2C%20cross-platform%20compatibility%2C%20user-friendly%20navigation%2C%20modern%20app%20development%20showcase%20with%20gradient%20backgrounds&width=400&height=300&seq=project5&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">Mobile App Development</h3>
+                            <span class="text-sm text-green-400 font-medium">50K+ Downloads</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Cross-platform mobile application with real-time features and offline support.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs !rounded-md">React Native</span>
+                                <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs !rounded-md">Firebase</span>
+                                <span class="px-2 py-1 bg-purple-500/20 text-purple-400 text-xs !rounded-md">Redux</span>
+                            </div>
+                            <button class="text-primary hover:text-secondary transition-colors">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-external-link-line ri-lg"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card !rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=SEO%20analytics%20dashboard%20showing%20organic%20traffic%20growth%2C%20keyword%20rankings%2C%20search%20engine%20optimization%20metrics%2C%20professional%20digital%20marketing%20interface%20with%20charts%20and%20graphs&width=400&height=300&seq=project6&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">SEO Optimization</h3>
+                            <span class="text-sm text-green-400 font-medium">+400% Traffic</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">Complete SEO overhaul resulting in first-page rankings for competitive keywords.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs !rounded-md">SEO</span>
+                                <span class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs !rounded-md">Analytics</span>
+                                <span class="px-2 py-1 bg-orange-500/20 text-orange-400 text-xs !rounded-md">Content</span>
+                            </div>
+                            <button class="text-primary hover:text-secondary transition-colors">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-external-link-line ri-lg"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        <span class="gradient-text">About TechFlow</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-8">
+                        We're a team of passionate developers, designers, and digital strategists dedicated to creating exceptional digital experiences that drive business growth.
+                    </p>
+                    <p class="text-gray-300 mb-8">
+                        With over 5 years of experience in the industry, we've helped 200+ businesses transform their digital presence through innovative web development, AI integration, and strategic digital marketing.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-8 mb-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text mb-2">200+</div>
+                            <div class="text-gray-300">Projects Completed</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text mb-2">98%</div>
+                            <div class="text-gray-300">Client Satisfaction</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text mb-2">5+</div>
+                            <div class="text-gray-300">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gradient-text mb-2">24/7</div>
+                            <div class="text-gray-300">Support Available</div>
+                        </div>
+                    </div>
+                    
+                    <button class="bg-gradient-to-r from-primary to-secondary px-8 py-4 !rounded-button text-white font-semibold text-lg glow-effect hover:opacity-90 transition-opacity whitespace-nowrap">
+                        Let's Work Together
+                    </button>
+                </div>
+                
+                <div class="relative">
+                    <div class="w-full h-96 bg-cover bg-center !rounded-2xl" style="background-image: url('https://readdy.ai/api/search-image?query=professional%20team%20working%20on%20modern%20computers%20in%20futuristic%20office%20environment%2C%20collaborative%20workspace%20with%20multiple%20monitors%2C%20developers%20coding%2C%20digital%20agency%20atmosphere%2C%20high-tech%20setup%20with%20purple%20blue%20lighting&width=600&height=400&seq=about1&orientation=landscape')"></div>
+                    <div class="absolute -top-8 -left-8 w-24 h-24 bg-primary/20 rounded-full floating-animation"></div>
+                    <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-secondary/20 rounded-lg rotate-animation"></div>
+                </div>
+            </div>
+            
+            <div class="mt-20">
+                <h3 class="text-3xl font-bold text-center mb-12">
+                    <span class="gradient-text">Client Testimonials</span>
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass-effect p-6 !rounded-2xl">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-primary to-secondary !rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">JS</span>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-white">John Smith</div>
+                                <div class="text-sm text-gray-400">CEO, TechStartup Inc.</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            "TechFlow transformed our entire digital presence. The website they built increased our conversions by 300% and their SEO work got us to the first page of Google."
+                        </p>
+                        <div class="flex text-yellow-400">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-effect p-6 !rounded-2xl">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-500 !rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">MJ</span>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-white">Maria Johnson</div>
+                                <div class="text-sm text-gray-400">Founder, E-commerce Solutions</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            "The AI chatbot they developed handles 80% of our customer inquiries automatically. It's saved us thousands in support costs while improving customer satisfaction."
+                        </p>
+                        <div class="flex text-yellow-400">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-effect p-6 !rounded-2xl">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 !rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">DL</span>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-white">David Lee</div>
+                                <div class="text-sm text-gray-400">Marketing Director, SaaS Company</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            "Their digital marketing campaigns generated over $2M in revenue for us last year. The ROI on their services is incredible. Highly recommended!"
+                        </p>
+                        <div class="flex text-yellow-400">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    <span class="gradient-text">Let's Start Your Project</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Ready to transform your business? Get in touch and let's discuss how we can help you achieve your digital goals.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <div class="glass-effect p-8 !rounded-2xl mb-8">
+                        <h3 class="text-2xl font-bold mb-6 text-white">Contact Information</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 flex items-center justify-center bg-primary/20 !rounded-xl mr-4">
+                                    <i class="ri-mail-line ri-lg text-primary"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-white">Email</div>
+                                    <div class="text-gray-300">hello@techflow.com</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 flex items-center justify-center bg-secondary/20 !rounded-xl mr-4">
+                                    <i class="ri-phone-line ri-lg text-secondary"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-white">Phone</div>
+                                    <div class="text-gray-300">+1 (555) 123-4567</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 flex items-center justify-center bg-green-500/20 !rounded-xl mr-4">
+                                    <i class="ri-map-pin-line ri-lg text-green-400"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-white">Location</div>
+                                    <div class="text-gray-300">San Francisco, CA</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="text-lg font-semibold mb-4 text-white">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 flex items-center justify-center bg-blue-500/20 !rounded-xl text-blue-400 hover:bg-blue-500/30 transition-colors">
+                                    <i class="ri-linkedin-fill ri-lg"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center bg-blue-400/20 !rounded-xl text-blue-400 hover:bg-blue-400/30 transition-colors">
+                                    <i class="ri-twitter-fill ri-lg"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-600/20 !rounded-xl text-gray-400 hover:bg-gray-600/30 transition-colors">
+                                    <i class="ri-github-fill ri-lg"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 flex items-center justify-center bg-red-500/20 !rounded-xl text-red-400 hover:bg-red-500/30 transition-colors">
+                                    <i class="ri-youtube-fill ri-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full h-64 !rounded-2xl overflow-hidden" style="background-image: url('https://public.readdy.ai/gen_page/map_placeholder_1280x720.png'); background-size: cover; background-position: center;"></div>
+                </div>
+                
+                <div class="glass-effect p-8 !rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-6 text-white">Send us a Message</h3>
+                    
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 bg-white/10 border border-white/20 !rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors text-sm" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 bg-white/10 border border-white/20 !rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors text-sm" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 bg-white/10 border border-white/20 !rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors text-sm" placeholder="john@example.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Phone</label>
+                            <input type="tel" class="w-full px-4 py-3 bg-white/10 border border-white/20 !rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors text-sm" placeholder="+1 (555) 123-4567">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Service Interested In</label>
+                            <div class="relative">
+                                <button type="button" id="service-select" class="w-full px-4 py-3 bg-white/10 border border-white/20 !rounded-lg text-white text-left focus:outline-none focus:border-primary transition-colors text-sm pr-8 flex items-center justify-between">
+                                    <span>Select a service</span>
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-arrow-down-s-line"></i>
+                                    </div>
+                                </button>
+                                <div id="service-dropdown" class="absolute top-full left-0 w-full bg-gray-800 border border-white/20 !rounded-lg mt-1 hidden z-10">
+                                    <div class="py-2">
+                                        <button type="button" class="w-full px-4 py-2 text-left text-white hover:bg-white/10 transition-colors text-sm" data-value="web-development">Web Development</button>
+                                        <button type="button" class="w-full px-4 py-2 text-left text-white hover:bg-white/10 transition-colors text-sm" data-value="seo-content">SEO & Content Writing</button>
+                                        <button type="button" class="w-full px-4 py-2 text-left text-white hover:bg-white/10 transition-colors text-sm" data-value="digital-marketing">Digital Marketing & Ads</button>
+                                        <button type="button" class="w-full px-4 py-2 text-left text-white hover:bg-white/10 transition-colors text-sm" data-value="email-marketing">Cold Email & Lead Gen</button>
+                                        <button type="button" class="w-full px-4 py-2 text-left text-white hover:bg-white/10 transition-colors text-sm" data-value="ai-solutions">AI Prompt Engineering</button>
+                                        <button type="button" class="w-full px-4 py-2 text-left text-white hover:bg-white/10 transition-colors text-sm" data-value="social-media">Social Media Management</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Project Budget</label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="budget" value="5k-10k" class="hidden">
+                                    <div class="budget-option w-full px-3 py-2 border border-white/20 !rounded-lg text-center text-sm text-gray-300 hover:border-primary transition-colors">$5K - $10K</div>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="budget" value="10k-25k" class="hidden">
+                                    <div class="budget-option w-full px-3 py-2 border border-white/20 !rounded-lg text-center text-sm text-gray-300 hover:border-primary transition-colors">$10K - $25K</div>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="budget" value="25k-50k" class="hidden">
+                                    <div class="budget-option w-full px-3 py-2 border border-white/20 !rounded-lg text-center text-sm text-gray-300 hover:border-primary transition-colors">$25K - $50K</div>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="budget" value="50k+" class="hidden">
+                                    <div class="budget-option w-full px-3 py-2 border border-white/20 !rounded-lg text-center text-sm text-gray-300 hover:border-primary transition-colors">$50K+</div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Project Details</label>
+                            <textarea rows="4" class="w-full px-4 py-3 bg-white/10 border border-white/20 !rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors text-sm resize-none" placeholder="Tell us about your project requirements..."></textarea>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button type="button" id="gmail-auth" class="flex-1 bg-red-600 hover:bg-red-700 px-6 py-3 !rounded-button text-white font-medium transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
+                                <div class="w-5 h-5 flex items-center justify-center">
+                                    <i class="ri-google-fill"></i>
+                                </div>
+                                Sign in with Gmail
+                            </button>
+                            <button type="button" id="otp-verify" class="flex-1 bg-green-600 hover:bg-green-700 px-6 py-3 !rounded-button text-white font-medium transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
+                                <div class="w-5 h-5 flex items-center justify-center">
+                                    <i class="ri-smartphone-line"></i>
+                                </div>
+                                Verify Phone OTP
+                            </button>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary px-8 py-4 !rounded-button text-white font-semibold text-lg glow-effect hover:opacity-90 transition-opacity whitespace-nowrap">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black/40 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="font-['Pacifico'] text-3xl gradient-text mb-4">TechFlow</div>
+                    <p class="text-gray-300 mb-6 max-w-md">
+                        Premium digital solutions that transform businesses through innovative web development, AI integration, and strategic digital marketing.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 flex items-center justify-center bg-blue-500/20 !rounded-xl text-blue-400 hover:bg-blue-500/30 transition-colors">
+                            <i class="ri-linkedin-fill ri-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center bg-blue-400/20 !rounded-xl text-blue-400 hover:bg-blue-400/30 transition-colors">
+                            <i class="ri-twitter-fill ri-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center bg-gray-600/20 !rounded-xl text-gray-400 hover:bg-gray-600/30 transition-colors">
+                            <i class="ri-github-fill ri-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center bg-red-500/20 !rounded-xl text-red-400 hover:bg-red-500/30 transition-colors">
+                            <i class="ri-youtube-fill ri-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-colors">Web Development</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-colors">SEO & Content</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-colors">Digital Marketing</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-colors">AI Solutions</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-colors">Social Media</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-colors">Our Team</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-300 text-sm">
+                    © 2025 TechFlow. All rights reserved.
+                </p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-300 hover:text-primary transition-colors text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-300 hover:text-primary transition-colors text-sm">Terms of Service</a>
+                    <a href="#" class="text-gray-300 hover:text-primary transition-colors text-sm">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script id="mobile-menu-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+
+    <script id="service-dropdown-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const serviceSelect = document.getElementById('service-select');
+            const serviceDropdown = document.getElementById('service-dropdown');
+            const serviceOptions = serviceDropdown.querySelectorAll('button[data-value]');
+            
+            serviceSelect.addEventListener('click', function() {
+                serviceDropdown.classList.toggle('hidden');
+            });
+            
+            serviceOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const value = this.getAttribute('data-value');
+                    const text = this.textContent;
+                    serviceSelect.querySelector('span').textContent = text;
+                    serviceDropdown.classList.add('hidden');
+                });
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (!serviceSelect.contains(e.target) && !serviceDropdown.contains(e.target)) {
+                    serviceDropdown.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+
+    <script id="budget-selection-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const budgetOptions = document.querySelectorAll('input[name="budget"]');
+            const budgetLabels = document.querySelectorAll('.budget-option');
+            
+            budgetOptions.forEach((option, index) => {
+                option.addEventListener('change', function() {
+                    budgetLabels.forEach(label => {
+                        label.classList.remove('border-primary', 'bg-primary/20', 'text-white');
+                        label.classList.add('border-white/20', 'text-gray-300');
+                    });
+                    
+                    if (this.checked) {
+                        budgetLabels[index].classList.remove('border-white/20', 'text-gray-300');
+                        budgetLabels[index].classList.add('border-primary', 'bg-primary/20', 'text-white');
+                    }
+                });
+            });
+            
+            budgetLabels.forEach((label, index) => {
+                label.addEventListener('click', function() {
+                    budgetOptions[index].checked = true;
+                    budgetOptions[index].dispatchEvent(new Event('change'));
+                });
+            });
+        });
+    </script>
+
+    <script id="auth-buttons-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const gmailAuthBtn = document.getElementById('gmail-auth');
+            const otpVerifyBtn = document.getElementById('otp-verify');
+            
+            gmailAuthBtn.addEventListener('click', function() {
+                this.innerHTML = '<i class="ri-loader-4-line ri-spin mr-2"></i>Authenticating...';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="ri-check-line mr-2"></i>Gmail Connected';
+                    this.classList.remove('bg-red-600', 'hover:bg-red-700');
+                    this.classList.add('bg-green-600');
+                }, 2000);
+            });
+            
+            otpVerifyBtn.addEventListener('click', function() {
+                this.innerHTML = '<i class="ri-loader-4-line ri-spin mr-2"></i>Sending OTP...';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="ri-check-line mr-2"></i>OTP Verified';
+                    this.classList.remove('bg-green-600', 'hover:bg-green-700');
+                    this.classList.add('bg-blue-600');
+                }, 2000);
+            });
+        });
+    </script>
+
+    <script id="smooth-scroll-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
